@@ -1,0 +1,22 @@
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+#extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.card { background: var(--glass); border-radius: 20px; padding: 18px; transition: transform .25s; }
+.card:hover { transform: translateY(-4px); }
+.card p { margin-top: 8px; }
+.card .value { font-size: 2rem; font-weight: 600; }
+.compass { width: 110px; height: 110px; margin: auto; border: 2px solid #fff8; border-radius: 50%; position: relative; text-align: center; }
+#needle { position: absolute; inset: 0; transition: transform .8s cubic-bezier(.3, 1.5, .5, 1); font-size: 3rem; line-height: 106px; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 90px; }
+.bars i { flex: 1; min-height: 2px; background: #a9dcff; border-radius: 3px 3px 0 0; transition: height .7s; }
+.bars i.on { background: #ffd35a; }
+.meter { height: 12px; border-radius: 8px; margin-top: 14px; position: relative;
+  background: linear-gradient(90deg, #3ccf6e, #f4d03f, #f39c12, #e74c3c, #8e44ad); }
+.meter b { position: absolute; top: -4px; width: 6px; height: 20px; margin-left: -3px; background: #fff; border-radius: 4px; left: 0; transition: left 1s; }
+#icon { display: inline-block; animation: float 4s ease-in-out infinite; }
+#days button { transition: transform .2s, background .2s; }
+#days button:hover { transform: translateY(-6px) scale(1.03); }
+@keyframes float { 50% { transform: translateY(-14px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #fx { display: none; }
+  * { animation: none !important; transition: none !important; }
+}

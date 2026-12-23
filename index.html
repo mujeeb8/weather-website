@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyline Weather</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="effects.css">
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <main>
+    <header>
+      <div class="search">
+        <input id="q" type="search" placeholder="Search for a city" autocomplete="off" aria-label="Search for a city">
+        <ul id="results"></ul>
+      </div>
+      <button id="locate">Use my location</button>
+      <button id="unit" aria-label="Change temperature unit">Show °F</button>
+    </header>
+
+    <p id="status" role="status">Loading weather…</p>
+
+    <section class="now">
+      <h1 id="place"></h1>
+      <p id="when"></p>
+      <div class="reading"><span id="temp">--</span><span id="icon"></span></div>
+      <p id="summary"></p>
+      <dl id="stats"></dl>
+    </section>
+
+    <section class="timeline">
+      <h2>Hour by hour</h2>
+      <svg id="chart" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <input id="scrub" type="range" min="0" max="23" value="0" aria-label="Choose an hour">
+      <div class="ends"><span id="start"></span><span>Drag to move through time</span><span id="end"></span></div>
+    </section>
+
+    <section id="extras"></section>
+
+    <section>
+      <h2>Next 7 days</h2>
+      <div id="days"></div>
+    </section>
+
+    <footer>Weather and air quality data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+  </main>
+  <script src="script.js"></script>
+  <script src="features.js"></script>
+  <script src="hover.js"></script>
+</body>
+</html>
